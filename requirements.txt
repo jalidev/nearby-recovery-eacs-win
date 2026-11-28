@@ -1,0 +1,6 @@
+cryptography>=42.0.0
+srptools>=1.0.1
+bleak>=0.22.0
+bumble>=0.0.190
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

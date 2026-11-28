@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nearby-recovery-eacs-win"
+version = "0.1.0"
+description = "Cross-platform Python research prototype for Apple Nearby Recovery (SetupKit/NeRD) BLE observation, BasicConfig probing, and fail-closed EACS experimentation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "cryptography>=42.0.0",
+    "srptools>=1.0.1",
+    "bleak>=0.22.0",
+]
+
+[project.optional-dependencies]
+l2cap = ["bumble>=0.0.190"]
+dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0"]
+
+[project.scripts]
+nearby-eacs = "nearby_eacs.cli:main"
+nearby-eacs-gui = "nearby_eacs.gui:launch_gui"
+
+[tool.setuptools.packages.find]
+include = ["nearby_eacs*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
